@@ -1,0 +1,62 @@
+/* Grid View - Grid Container */
+.movie-catalog.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  justify-items: center;
+  min-height: 100vh;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* List View - List Container */
+.movie-catalog.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.movie-item {
+  width: 100%;
+}
+
+/* Grid view items */
+.movie-catalog.grid .movie-item {
+  max-width: 300px;
+}
+
+/* List view items - full width */
+.movie-catalog.list .movie-item {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .movie-catalog.grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .movie-catalog.list {
+    padding: 1.5rem;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .movie-catalog.grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .movie-catalog.list {
+    padding: 1rem;
+    gap: 1rem;
+  }
+}

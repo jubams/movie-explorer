@@ -1,0 +1,10 @@
+<!-- make movie catalog style grid or list depending on view -->
+
+<div class="movie-catalog" [ngClass]="view" *ngIf="movies && movies.length; else noMovies">
+  <div *ngFor="let movie of movies | sortBy: sort" class="movie-item">
+    <app-movie-card [movie]="movie" [view]="view"></app-movie-card>
+  </div>
+</div>
+<ng-template #noMovies>
+  <app-notfound></app-notfound>
+</ng-template>

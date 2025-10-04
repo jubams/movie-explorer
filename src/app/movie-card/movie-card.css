@@ -1,0 +1,205 @@
+.movie-card {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid #334155;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  border-color: #3b82f6;
+}
+
+/* Grid View: Fixed-size card with vertical layout */
+.movie-card.grid-view {
+  flex-direction: column;
+  width: 260px;
+  height: 440px;
+  max-width: 100%;
+  position: relative;
+}
+
+.movie-card.grid-view img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 0;
+}
+
+.movie-card.grid-view .p-4 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 0.95),
+    rgba(30, 41, 59, 0.8) 70%,
+    transparent
+  );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.25rem;
+}
+
+/* List View: Full-width horizontal layout */
+.movie-card.list-view {
+  flex-direction: row;
+  width: 100%;
+  height: auto;
+  min-height: 180px;
+}
+
+.movie-card.list-view img {
+  width: 140px;
+  height: 100%;
+  min-height: 180px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.movie-card.list-view .p-4 {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 1.5rem;
+}
+
+.movie-card.list-view h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+/* Card content layout - side by side in list view */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.movie-card.list-view .card-content {
+  flex-direction: row;
+  gap: 2.5rem;
+}
+
+.movie-card.list-view .basic-info {
+  flex: 0 0 200px;
+}
+
+.movie-card.list-view .list-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.movie-card.list-view .list-details .summary {
+  line-height: 1.5;
+  margin-top: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-card .p-4 {
+  padding: 1.25rem;
+}
+
+.movie-card .p-4 h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #f1f5f9;
+  line-height: 1.3;
+}
+
+.movie-card .p-4 p {
+  font-size: 0.875rem;
+  color: #cbd5e1;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.movie-card .p-4 p strong {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .movie-card.list-view img {
+    width: 110px;
+    min-height: 160px;
+  }
+
+  .movie-card.list-view {
+    min-height: 160px;
+  }
+
+  .movie-card.list-view .p-4 {
+    padding: 1.25rem;
+  }
+
+  .movie-card.list-view .card-content {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .movie-card.grid-view {
+    width: 100%;
+    height: 380px;
+  }
+
+  .movie-card.grid-view img {
+    height: 100%;
+  }
+
+  .movie-card.grid-view .p-4 {
+    padding: 1rem;
+  }
+
+  .movie-card.list-view {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .movie-card.list-view img {
+    width: 100%;
+    height: 220px;
+    min-height: 220px;
+  }
+
+  .movie-card.list-view .p-4 {
+    padding: 1.25rem;
+  }
+
+  .movie-card.list-view h2 {
+    font-size: 1.125rem;
+  }
+
+  .movie-card.list-view .card-content {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .movie-card.list-view .basic-info {
+    flex: 1;
+  }
+}

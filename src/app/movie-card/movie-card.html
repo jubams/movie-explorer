@@ -1,0 +1,24 @@
+<!-- make the movie card responsive to the view option for grid or list -->
+
+<div class="movie-card" [ngClass]="{ 'grid-view': view === 'grid', 'list-view': view === 'list' }">
+  <img [src]="movie.posterUrl" [alt]="movie.title" class="w-full h-auto rounded-t-md" />
+  <div class="p-4">
+    <h2 class="text-lg font-bold mb-2">{{ movie.title }}</h2>
+
+    <div class="card-content">
+      <!-- Basic info - always shown -->
+      <div class="basic-info">
+        <p class="text-sm text-gray-400 mb-1">Year: {{ movie.year }}</p>
+        <p class="text-sm text-gray-400 mb-1">Rating: {{ movie.rating }}</p>
+        <p class="text-sm text-gray-400">Genres: {{ movie.genres.join(', ') }}</p>
+      </div>
+
+      <!-- Additional details shown only in list view -->
+      <div *ngIf="view === 'list'" class="list-details">
+        <p class="text-sm text-gray-400 mb-1">Runtime: {{ movie.runtimeMin }} min</p>
+        <p class="text-sm text-gray-400 mb-1"><strong>Director:</strong> {{ movie.director }}</p>
+        <p class="text-sm text-gray-400 mb-2"><strong>Cast:</strong> {{ movie.cast.join(', ') }}</p>
+      </div>
+    </div>
+  </div>
+</div>

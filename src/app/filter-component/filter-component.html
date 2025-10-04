@@ -1,0 +1,108 @@
+<div class="py-6">
+  <!-- Genre Filter Section -->
+  <div class="mb-6 pb-6 border-b border-slate-800">
+    <p class="text-sm font-semibold text-slate-300 mb-3 uppercase tracking-wider">Genre</p>
+    <ul class="flex flex-wrap gap-2">
+      <li
+        *ngFor="let genre of genres"
+        (click)="filterByGenre(genre.id)"
+        [ngClass]="{
+          'bg-blue-600 border-blue-500': selectedGenre === genre.id,
+          'bg-slate-800 border-slate-700 hover:bg-slate-700': selectedGenre !== genre.id
+        }"
+        class="px-4 py-2 rounded-lg cursor-pointer border text-sm font-medium transition-colors"
+      >
+        {{ genre.name }}
+      </li>
+    </ul>
+  </div>
+
+  <!-- Controls Section -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+    <!-- Rating Filter -->
+    <div>
+      <p class="text-sm font-semibold text-slate-300 mb-3 uppercase tracking-wider">Rating</p>
+      <ul class="flex flex-wrap gap-2">
+        <li
+          *ngFor="let rating of ratings"
+          (click)="filterByRating(rating)"
+          [ngClass]="{
+            'bg-blue-600 border-blue-500': selectedRating === rating,
+            'bg-slate-800 border-slate-700 hover:bg-slate-700': selectedRating !== rating
+          }"
+          class="px-3 py-2 rounded-lg cursor-pointer border text-sm font-medium transition-colors"
+        >
+          {{ rating }}+
+        </li>
+      </ul>
+    </div>
+
+    <!-- Sort By -->
+    <div>
+      <p class="text-sm font-semibold text-slate-300 mb-3 uppercase tracking-wider">Sort By</p>
+      <select
+        (change)="setSort($event)"
+        [value]="sort"
+        class="w-full bg-slate-800 border border-slate-700 px-4 py-2 rounded-lg cursor-pointer hover:bg-slate-700 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+        <option value="rating-desc">Highest Rated</option>
+        <option value="rating-asc">Lowest Rated</option>
+        <option value="year-newest">Newest First</option>
+        <option value="year-oldest">Oldest First</option>
+      </select>
+    </div>
+
+    <!-- View Toggle -->
+    <div>
+      <p class="text-sm font-semibold text-slate-300 mb-3 uppercase tracking-wider">View</p>
+      <div class="flex gap-2">
+        <button
+          (click)="setView('grid')"
+          [ngClass]="{
+            'bg-blue-600 border-blue-500': view === 'grid',
+            'bg-slate-800 border-slate-700 hover:bg-slate-700': view !== 'grid'
+          }"
+          class="flex-1 p-2.5 rounded-lg cursor-pointer border transition-colors flex items-center justify-center"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 13h-0zM13 13h8v8h-8v-8z"
+            />
+          </svg>
+        </button>
+        <button
+          (click)="setView('list')"
+          [ngClass]="{
+            'bg-blue-600 border-blue-500': view === 'list',
+            'bg-slate-800 border-slate-700 hover:bg-slate-700': view !== 'list'
+          }"
+          class="flex-1 p-2.5 rounded-lg cursor-pointer border transition-colors flex items-center justify-center"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

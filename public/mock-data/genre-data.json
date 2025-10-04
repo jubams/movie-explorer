@@ -1,0 +1,72 @@
+[
+  {
+    "id": "gn001",
+    "name": "Action",
+    "description": "High-energy films with intense sequences, physical stunts, and fast-paced plots."
+  },
+  {
+    "id": "gn002",
+    "name": "Adventure",
+    "description": "Stories featuring exploration, travel, or epic quests in exotic or dangerous locations."
+  },
+  {
+    "id": "gn003",
+    "name": "Drama",
+    "description": "Character-driven narratives focusing on emotional themes and realistic storytelling."
+  },
+  {
+    "id": "gn004",
+    "name": "Romance",
+    "description": "Films centered on love, relationships, and emotional connections between characters."
+  },
+  {
+    "id": "gn005",
+    "name": "Comedy",
+    "description": "Lighthearted movies designed to entertain and evoke laughter through humor and irony."
+  },
+  {
+    "id": "gn006",
+    "name": "Thriller",
+    "description": "Suspenseful plots with tension, twists, and unexpected revelations keeping viewers on edge."
+  },
+  {
+    "id": "gn007",
+    "name": "Sci-Fi",
+    "description": "Futuristic or speculative stories exploring technology, space, or alternate realities."
+  },
+  {
+    "id": "gn008",
+    "name": "Horror",
+    "description": "Films meant to frighten or unsettle, often featuring supernatural or psychological terror."
+  },
+  {
+    "id": "gn009",
+    "name": "Mystery",
+    "description": "Plots driven by secrets, investigations, and uncovering hidden truths."
+  },
+  {
+    "id": "gn010",
+    "name": "Animation",
+    "description": "Movies created through drawn or digital animation, appealing to both children and adults."
+  },
+  {
+    "id": "gn011",
+    "name": "Family",
+    "description": "Wholesome stories suitable for all ages, focusing on family values and relationships."
+  },
+  {
+    "id": "gn012",
+    "name": "Western",
+    "description": "Set in the American frontier, often featuring cowboys, lawmen, and outlaws."
+  },
+  {
+    "id": "gn013",
+    "name": "Music",
+    "description": "Stories centered on musicians, performances, or the power of sound and rhythm."
+  }, 
+  {
+    "id": "gn014",
+    "name": "Anime",
+    "description": "Animated works originating from Japan, encompassing a wide range of genres and themes."
+  }
+]

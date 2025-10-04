@@ -1,0 +1,13 @@
+<div class="min-h-screen bg-slate-950 text-white">
+  <app-header></app-header>
+  <div class="max-w-7xl mx-auto px-4">
+    <app-filter-component
+      [genres]="genreData"
+      (filterEvent)="onGenreFilter($event)"
+      (ratingEvent)="onRatingFilter($event)"
+      (viewEvent)="onViewChange($event)"
+      (sortEvent)="onSortChange($event)"
+    ></app-filter-component>
+  </div>
+  <app-movie-catalog [movies]="filteredMovies" [view]="view" [sort]="sort"></app-movie-catalog>
+</div>
